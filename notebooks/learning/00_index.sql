@@ -1,0 +1,65 @@
+-- Databricks notebook source
+-- MAGIC %md
+-- MAGIC # Learning index
+-- MAGIC One lesson = one notebook named `YYYY-MM-DD_HHMM_topic`. After each lesson, add it to the list and the table below.
+
+-- COMMAND ----------
+
+-- MAGIC %md
+-- MAGIC ## Lessons
+-- MAGIC | Date | Notebook | What it taught |
+-- MAGIC |---|---|---|
+-- MAGIC | 2026-12-16 13:30 | [REPLACE USING vs MERGE]($./2026-12-16_1330_replace_using_vs_merge) | Idempotency, declarative flows, atomic overwrite |
+-- MAGIC | 2026-12-16 13:45 | [REPLACE USING at 100M rows]($./2026-12-16_1345_replace_using_100M_rows) | Upsert keeps dropped rows, timings change with size |
+-- MAGIC
+-- MAGIC ## Findings, 16 December 2026
+-- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
+-- MAGIC
+-- MAGIC | Way | Median seconds | Rows after resending a batch (correct: 970,000) |
+-- MAGIC |---|---|---|
+-- MAGIC | `INSERT ... REPLACE USING` | 2.2 | 970,000 |
+-- MAGIC | `MERGE` | 3.2 | 970,000 |
+-- MAGIC | `DELETE` + `INSERT` | 3.4 | 970,000 |
+-- MAGIC | `REPLACE USING` flow | 18.5 | **1,060,000** |
+-- MAGIC
+-- MAGIC - For a one-off or scheduled batch, `INSERT ... REPLACE USING` was the simplest and fastest here.
+-- MAGIC - The flow earns its place with continuous pipelines and late data (`SEQUENCE BY`), not small-batch speed.
+-- MAGIC - A source that can resend a version needs deduplication before the flow.
+-- MAGIC
+-- MAGIC This is a small test: one warehouse, three rounds, fixed order.
+-- MAGIC
+-- MAGIC At 100 million rows with 9 million row batches the order changed. Median seconds: DELETE plus INSERT 3.7, plain upsert 6.4, INSERT REPLACE USING 7.8, MERGE with delete 9.4, REPLACE USING flow 26.6. Plain upsert left 3 million old rows behind.
+
+-- COMMAND ----------
+
+-- MAGIC %md
+-- MAGIC ## Lesson register
+-- MAGIC Run the cells below. Re-running is safe: each notebook keeps exactly one row.
+
+-- COMMAND ----------
+
+CREATE SCHEMA IF NOT EXISTS workspace.learning;
+CREATE TABLE IF NOT EXISTS workspace.learning.lessons (lesson_date DATE, notebook STRING, feature STRING, status STRING, finding STRING);
+
+-- COMMAND ----------
+
+-- To add a lesson: copy this statement and change the values
+INSERT INTO workspace.learning.lessons REPLACE USING (notebook)
+SELECT DATE'2026-12-16' AS lesson_date, '2026-12-16_1330_replace_using_vs_merge' AS notebook, 'REPLACE USING' AS feature, 'done' AS status,
+  'Fastest batch: INSERT REPLACE USING. The flow duplicates rows when a version is resent.' AS finding;
+
+-- COMMAND ----------
+
+SELECT * FROM workspace.learning.lessons ORDER BY lesson_date DESC, notebook
+
+-- COMMAND ----------
+
+-- MAGIC %md
+-- MAGIC ## Next up
+-- MAGIC - `system.lakeflow.pipeline_events`: rebuild a failure timeline
+-- MAGIC - Genie ZeroOps: blocked, this workspace shows no Previews page
+-- MAGIC - Genie Agents as subagents
+-- MAGIC
+-- MAGIC ## Scratch data and queries
+-- MAGIC - Schemas: `workspace.replace_bench_20261216`, `workspace.replace_lab`
+-- MAGIC - To remove them: `DROP SCHEMA <name> CASCADE;`
