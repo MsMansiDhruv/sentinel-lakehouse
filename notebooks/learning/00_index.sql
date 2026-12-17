@@ -16,6 +16,7 @@
 -- MAGIC | 2026-12-16 17:00 | [History counts and file layout]($./2026-12-16_1700_replace_using_flows_file_layout) | Exploration, followed up in 17:10 |
 -- MAGIC | 2026-12-16 17:10 | [What a change really writes]($./2026-12-16_1710_replace_using_flows_what_gets_written) | Check the files, not only the table history |
 -- MAGIC | 2026-12-16 17:30 | [REPLACE USING flows, step by step]($./2026-12-16_1730_replace_using_flows_walkthrough) | Removed lines, late lists and resends on one order |
+-- MAGIC | 2026-12-17 11:22 | [Search optimization]($./2026-12-17_1122_search_optimization) | 32 files read down to 5; time down a little |
 -- MAGIC
 -- MAGIC ## Findings, 16 December 2026
 -- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
@@ -66,5 +67,5 @@ SELECT * FROM workspace.learning.lessons ORDER BY lesson_date DESC, notebook
 -- MAGIC - Genie Agents as subagents
 -- MAGIC
 -- MAGIC ## Scratch data and queries
--- MAGIC - Schemas: `workspace.replace_bench_20261216`, `workspace.replace_lab`, `workspace.replace_tpch`, `workspace.replace_flow`
+-- MAGIC - Schemas: `workspace.replace_bench_20261216`, `workspace.replace_lab`, `workspace.replace_tpch`, `workspace.replace_flow`, `workspace.search_lab`
 -- MAGIC - To remove them: `DROP SCHEMA <name> CASCADE;`

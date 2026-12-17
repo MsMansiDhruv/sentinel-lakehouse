@@ -1,4 +1,4 @@
-# Learning labs: REPLACE USING
+# Learning labs
 
 Hands-on Databricks SQL notebooks. Start with `00_index.sql`.
 
@@ -55,3 +55,13 @@ This uses TPC-H sample data. It is not a TPC benchmark and is not comparable wit
 | `2026-12-16_1710_replace_using_flows_what_gets_written` | Table history against the files on disk |
 | `2026-12-16_1700_replace_using_flows_file_layout` | Earlier exploration for 1710 |
 
+## Search optimization (17 December 2026)
+
+`2026-12-17_1122_search_optimization`: a `LIKE` search on about 120M rows, Databricks Free Edition, 2X-Small serverless SQL warehouse.
+
+| | Seconds (median of 3) | Files read | Data read |
+|---|---|---|---|
+| Without search optimization | 0.99 | 32 | 899 MB |
+| With it | 0.84 | 5 | 270 MB |
+
+The index was 780.5 MiB, about two thirds of the table's size. One small table and a planted code, so not a general speed result.
