@@ -25,3 +25,33 @@ Median of 3 rounds, seconds, Serverless Starter Warehouse (2X-Small), Databricks
 | `REPLACE USING` flow | 18.5 | 26.6 |
 
 Limits: one small warehouse, three rounds, each batch touching every tenth store. The 1M run used a fixed order; the 100M run rotated the order of the batch methods. Not a general speed ranking.
+
+## Public sample data: TPC-H order lines
+
+`samples.tpch.lineitem`, 30M rows, same warehouse. Each batch resends the full list of lines for some orders.
+
+One batch of about 2.25M rows, median of 3 rounds, seconds:
+
+| Method | Seconds |
+|---|---|
+| `INSERT ... REPLACE USING` | 3.9 |
+| `MERGE` with delete rule | 4.3 |
+| `DELETE` + `INSERT` | 5.1 |
+| `REPLACE USING` flow (refresh only, separate run) | 16.4 |
+
+Flow refresh by batch size, median of 3: nothing new 11.7, 22K rows 16.6, 225K rows 16.5, 2.25M rows 16.4.
+
+This uses TPC-H sample data. It is not a TPC benchmark and is not comparable with published TPC results.
+
+## Notebooks
+
+| Notebook | What it shows |
+|---|---|
+| `2026-12-16_1730_replace_using_flows_walkthrough` | Start here: one order, step by step |
+| `2026-12-16_1635_replace_using_flows` | Example and flow benchmarks |
+| `2026-12-16_1438_replace_using_tpch_lineitem` | Flow and SQL methods on TPC-H |
+| `2026-12-16_1330_replace_using_vs_merge` | 1M row comparison |
+| `2026-12-16_1345_replace_using_100M_rows` | 100M row comparison |
+| `2026-12-16_1710_replace_using_flows_what_gets_written` | Table history against the files on disk |
+| `2026-12-16_1700_replace_using_flows_file_layout` | Earlier exploration for 1710 |
+

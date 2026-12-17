@@ -11,6 +11,11 @@
 -- MAGIC |---|---|---|
 -- MAGIC | 2026-12-16 13:30 | [REPLACE USING vs MERGE]($./2026-12-16_1330_replace_using_vs_merge) | Idempotency, declarative flows, atomic overwrite |
 -- MAGIC | 2026-12-16 13:45 | [REPLACE USING at 100M rows]($./2026-12-16_1345_replace_using_100M_rows) | Upsert keeps dropped rows, timings change with size |
+-- MAGIC | 2026-12-16 14:38 | [REPLACE USING on TPC-H order lines]($./2026-12-16_1438_replace_using_tpch_lineitem) | The same comparison on a public sample |
+-- MAGIC | 2026-12-16 16:35 | [REPLACE USING flows: example and benchmarks]($./2026-12-16_1635_replace_using_flows) | Refresh time hardly changes with batch size |
+-- MAGIC | 2026-12-16 17:00 | [History counts and file layout]($./2026-12-16_1700_replace_using_flows_file_layout) | Exploration, followed up in 17:10 |
+-- MAGIC | 2026-12-16 17:10 | [What a change really writes]($./2026-12-16_1710_replace_using_flows_what_gets_written) | Check the files, not only the table history |
+-- MAGIC | 2026-12-16 17:30 | [REPLACE USING flows, step by step]($./2026-12-16_1730_replace_using_flows_walkthrough) | Removed lines, late lists and resends on one order |
 -- MAGIC
 -- MAGIC ## Findings, 16 December 2026
 -- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
@@ -61,5 +66,5 @@ SELECT * FROM workspace.learning.lessons ORDER BY lesson_date DESC, notebook
 -- MAGIC - Genie Agents as subagents
 -- MAGIC
 -- MAGIC ## Scratch data and queries
--- MAGIC - Schemas: `workspace.replace_bench_20261216`, `workspace.replace_lab`
+-- MAGIC - Schemas: `workspace.replace_bench_20261216`, `workspace.replace_lab`, `workspace.replace_tpch`, `workspace.replace_flow`
 -- MAGIC - To remove them: `DROP SCHEMA <name> CASCADE;`
