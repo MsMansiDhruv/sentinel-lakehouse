@@ -65,3 +65,5 @@ This uses TPC-H sample data. It is not a TPC benchmark and is not comparable wit
 | With it | 0.84 | 5 | 270 MB |
 
 The index was 780.5 MiB, about two thirds of the table's size. One small table and a planted code, so not a general speed result.
+
+`2026-12-17_1237_search_optimization_drawbacks`: a 4-character string and a common word read all 33 files (899 MB). `ILIKE` and `lower()` still used the index (6 files, 270 MB).
