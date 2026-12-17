@@ -18,6 +18,7 @@
 -- MAGIC | 2026-12-16 17:30 | [REPLACE USING flows, step by step]($./2026-12-16_1730_replace_using_flows_walkthrough) | Removed lines, late lists and resends on one order |
 -- MAGIC | 2026-12-17 11:22 | [Search optimization]($./2026-12-17_1122_search_optimization) | 32 files read down to 5; time down a little |
 -- MAGIC | 2026-12-17 12:37 | [Search optimization: when it does not help]($./2026-12-17_1237_search_optimization_drawbacks) | Short strings and common words read every file |
+-- MAGIC | 2026-12-17 13:07 | [Search optimization: what happens inside]($./2026-12-17_1307_search_optimization_inside) | 225 matches in 1 file, 6 files opened; the index is hidden |
 -- MAGIC
 -- MAGIC ## Findings, 16 December 2026
 -- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
