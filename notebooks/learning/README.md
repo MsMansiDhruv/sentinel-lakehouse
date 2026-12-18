@@ -73,3 +73,5 @@ The index was 780.5 MiB, about two thirds of the table's size. One small table a
 `2026-12-18_1105_ontology_late_shipment`: a Unity Ontology domain defining "late shipment" changed Genie's answer for 1996 from 2,301,814 to 2,887,558. Genie used the receipt-date rule but not the year-from-receipt-date part (true value 2,887,030). One agent, one question; no control run.
 
 `2026-12-18_1230_metric_view_vs_ontology_net_revenue`: the follow-up. With a metric view on the agent, "net revenue in 1996" came back as $172.47B in 8 of 8 fresh chats (4 with the ontology items, 4 without). With only the table, or the table plus ontology domain and page, 7 of 7 gave the wrong $165.86B. One agent, one question.
+
+`2026-12-18_1300_semantic_layer_many_genie_spaces`: one glossary of 9 terms turned into 3 metric views, then 5 Genie agents (Finance, Logistics, Sales, Executive, and a raw-tables control). Asked 17 questions in fresh chats and compared with plain SQL: the four metric-view spaces matched 14 of 14; the raw-tables space matched 1 of 3 (net revenue 1996 was $165.97B against $172.47B). Each question asked once.

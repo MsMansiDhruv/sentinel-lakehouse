@@ -21,6 +21,7 @@
 -- MAGIC | 2026-12-17 13:07 | [Search optimization: what happens inside]($./2026-12-17_1307_search_optimization_inside) | 225 matches in 1 file, 6 files opened; the index is hidden |
 -- MAGIC | 2026-12-18 11:05 | [Unity Ontology: late shipment]($./2026-12-18_1105_ontology_late_shipment) | Earlier attempt: odd result, Genie used half of a written definition |
 -- MAGIC | 2026-12-18 12:30 | [Metric view or ontology text?]($./2026-12-18_1230_metric_view_vs_ontology_net_revenue) | Net revenue: the metric view made Genie right 8 of 8 times; ontology text alone 0 of 4 |
+-- MAGIC | 2026-12-18 13:00 | [One glossary, five Genie spaces]($./2026-12-18_1300_semantic_layer_many_genie_spaces) | Glossary and 3 metric views; 4 spaces on them matched SQL 14 of 14, raw-tables space 1 of 3 |
 -- MAGIC
 -- MAGIC ## Findings, 16 December 2026
 -- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
