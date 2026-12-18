@@ -22,6 +22,8 @@
 -- MAGIC | 2026-12-18 11:05 | [Unity Ontology: late shipment]($./2026-12-18_1105_ontology_late_shipment) | Earlier attempt: odd result, Genie used half of a written definition |
 -- MAGIC | 2026-12-18 12:30 | [Metric view or ontology text?]($./2026-12-18_1230_metric_view_vs_ontology_net_revenue) | Net revenue: the metric view made Genie right 8 of 8 times; ontology text alone 0 of 4 |
 -- MAGIC | 2026-12-18 13:00 | [One glossary, five Genie spaces]($./2026-12-18_1300_semantic_layer_many_genie_spaces) | Glossary and 3 metric views; 4 spaces on them matched SQL 14 of 14, raw-tables space 1 of 3 |
+-- MAGIC | 2026-12-18 14:45 | [When a definition changes]($./2026-12-18_1445_formula_change) | Dropped tax from net revenue in one place: 4 of 5 Genie spaces followed; the one with its own copy of the formula stayed 4.0% high, with no warning. Setup: `2026-12-18_1430_formula_change_setup`. |
+-- MAGIC | 2026-12-18 15:15 | [One knowledge base, dev to UAT]($./2026-12-18_1515_migrate_one_knowledge_base) | Same metric view deployed to a second schema; Finance space exported as JSON through the REST API and recreated pointing at UAT; the copy answered $172.47B. One workspace only. |
 -- MAGIC
 -- MAGIC ## Findings, 16 December 2026
 -- MAGIC 1 million rows, 90,000-row batches, 2X-Small warehouse, median of 3 rounds.
