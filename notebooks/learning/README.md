@@ -69,3 +69,5 @@ The index was 780.5 MiB, about two thirds of the table's size. One small table a
 `2026-12-17_1237_search_optimization_drawbacks`: a 4-character string and a common word read all 33 files (899 MB). `ILIKE` and `lower()` still used the index (6 files, 270 MB).
 
 `2026-12-17_1307_search_optimization_inside`: all 225 matches sat in 1 file, and the indexed search opened 6 of 33. The index is hidden: describing it as a table returns `TABLE_OR_VIEW_NOT_FOUND`.
+
+`2026-12-18_1105_ontology_late_shipment`: a Unity Ontology domain defining "late shipment" changed Genie's answer for 1996 from 2,301,814 to 2,887,558. Genie used the receipt-date rule but not the year-from-receipt-date part (true value 2,887,030). One agent, one question; no control run.
