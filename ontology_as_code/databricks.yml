@@ -1,0 +1,71 @@
+# One knowledge base, three environments.
+#
+# What a bundle can own today (checked against the Databricks CLI JSON schema, v1.32.0):
+#   genie_agents  -> the Genie agent: tables, text instructions, SQL measures, sample questions, benchmarks
+#   jobs          -> a job that runs apply_ontology.py (domain, Pages, metric view, tags)
+# What a bundle cannot own: domains, Pages, metric views, tag policies, certification. There is no resource type for them.
+#
+# Not deployed: this file was validated against the CLI JSON schema only (see validate_bundle.py).
+# I had no CLI and no token outside the workspace, so `databricks bundle deploy` was not run.
+
+bundle:
+  name: ontology-as-code
+
+variables:
+  catalog:
+    description: Catalog that holds the metric view in this environment
+  schema:
+    description: Schema that holds the metric view in this environment
+    default: ontology_code
+  warehouse_id:
+    description: SQL warehouse the Genie agent uses
+
+resources:
+  genie_agents:
+    finance_agent:
+      display_name: Finance Genie (from bundle)
+      description: Answers revenue questions from the governed metric view only.
+      warehouse_id: ${var.warehouse_id}
+      definition:
+        config:
+          sample_questions:
+            - id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+              question: What was net revenue in 1996?
+        resources:
+          tables:
+            - identifier: ${var.catalog}.${var.schema}.finance_metrics
+              description: Governed metric view. Net revenue is defined here and nowhere else.
+        instructions:
+          text_instruction:
+            id: 1a2b3c4d5e6f708192a3b4c5d6e7f801
+            content: >-
+              Use only the finance_metrics metric view for revenue.
+              Net revenue includes tax and leaves out returned lines.
+              Do not rebuild revenue from raw tables.
+        benchmarks:
+          questions:
+            - id: 2b3c4d5e6f708192a3b4c5d6e7f80112
+              question: What is net revenue?
+              evaluation_note: The answer must say that tax is included and returned lines are left out.
+
+  jobs:
+    apply_ontology:
+      name: apply-ontology-${bundle.target}
+      tasks:
+        - task_key: apply
+          notebook_task:
+            notebook_path: ./apply_ontology.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: workspace
+  prod:
+    mode: production
+    variables:
+      catalog: prod_finance
