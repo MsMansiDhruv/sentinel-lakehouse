@@ -1,0 +1,20 @@
+# NOT APPLIED. I could not run Terraform here (no CLI, no token outside the workspace).
+# The resource names and arguments below come from the provider documentation, not from a run.
+# Domain resource: tag_key, subtitle, description, icon { name, color } (Public Beta in the docs).
+# Tag policy resource: databricks_tag_policy (GA API).
+# There is no Terraform resource for Pages or metric views that I found.
+
+resource "databricks_tag_policy" "orders_revenue" {
+  tag_key     = "orders_revenue"
+  description = "Domain tag for Orders and Revenue"
+}
+
+resource "databricks_domain" "orders_revenue" {
+  tag_key     = databricks_tag_policy.orders_revenue.tag_key
+  subtitle    = "Orders and revenue"
+  description = "Net revenue, discount rate and late shipments."
+  icon {
+    name  = "BANK"
+    color = "#2E7D32"
+  }
+}
